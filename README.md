@@ -1,36 +1,85 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ReviseFlow
 
-## Getting Started
+A last-minute revision app for students with short attention spans. Upload a PDF, get AI-generated flashcards, study fast — with a water sort mini-game for breaks.
 
-First, run the development server:
+## Stack
+
+- **Next.js 15** (App Router)
+- **TypeScript**
+- **Tailwind CSS v4**
+- **Prisma 7 + SQLite** (via libsql adapter)
+- **Anthropic Claude** (Haiku) for flashcard generation
+- **pdf-parse** for PDF text extraction
+
+## Quick Start
 
 ```bash
+# 1. Install dependencies
+npm install
+
+# 2. Copy env file and add your API key (optional — app works with mock cards without it)
+cp .env.example .env.local
+
+# 3. Push database schema
+npx prisma db push
+
+# 4. Start dev server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment Variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable | Required | Description |
+|---|---|---|
+| `ANTHROPIC_API_KEY` | Optional | Claude API key for AI flashcard generation. Without it, the app uses 8 built-in mock flashcards. |
 
-## Learn More
+## Features
 
-To learn more about Next.js, take a look at the following resources:
+- **PDF Upload** — drag-and-drop or click to browse (max 25MB)
+- **AI Flashcards** — Claude Haiku generates 8–15 concise study cards from your PDF
+- **Revision Mode** — flip cards, mark correct/wrong, wrong cards re-queue automatically
+- **Session Timer** — 10-minute countdown keeps sessions focused
+- **Score & Streak** — live feedback on performance
+- **Water Sort Game** — 3-level colour-sort puzzle as a brain break
+- **Demo Mode** — works fully without any PDF or API key
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+app/
+  page.tsx              # Landing page
+  upload/page.tsx       # PDF upload UI
+  session/[id]/page.tsx # Revision session
+  play/page.tsx         # Water sort game
+  profile/page.tsx      # Profile stub
+  api/
+    upload/route.ts     # PDF → flashcard pipeline
+    sessions/[id]/route.ts
 
-## Deploy on Vercel
+components/
+  FlashCard.tsx         # Flippable card with CSS 3D
+  SessionClient.tsx     # Full revision session logic
+  UploadDropzone.tsx    # react-dropzone + progress
+  WaterSortGame.tsx     # Playable water sort puzzle
+  BottomNav.tsx         # Tab navigation
+  TopBar.tsx            # Header with score/streak
+  Bubbles.tsx           # Floating bubble animation
+  WaveBackground.tsx    # SVG wave layers
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+lib/
+  db.ts                 # Prisma singleton (libsql adapter)
+  llm.ts                # Anthropic Claude integration + mock fallback
+  pdf.ts                # pdf-parse wrapper
+  waterSort.ts          # Game logic (pour, validate, solve detection)
+  types.ts              # Shared TypeScript types
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Swapping the LLM
+
+Edit `lib/llm.ts`. The `generateFlashcards(pdfText, title)` function is the only integration point. It returns `Flashcard[]`.
+
+## Design
+
+Water / ocean theme throughout: soft gradients (`#0f3460` → `#2a9d8f`), rounded cards, floating bubbles, SVG wave backgrounds, mobile-first layout.
