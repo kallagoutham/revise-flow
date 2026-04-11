@@ -6,6 +6,7 @@ import type { Flashcard } from "@/lib/types";
 import { FlashCard } from "./FlashCard";
 import { TopBar } from "./TopBar";
 import { BottomNav } from "./BottomNav";
+import { DiverMascot } from "./DiverMascot";
 import {
   saveStudyProgress,
   clearStudyProgress,
@@ -220,6 +221,11 @@ export function SessionClient({ sessionId, title, flashcards }: Props) {
         <span className={`text-2xl font-bold tabular-nums ${timeLeft < 60 ? "text-red-500" : "text-[#0f3460]"}`}>
           {formatTime(timeLeft)}
         </span>
+      </div>
+
+      {/* Diver mascot — fixed right center */}
+      <div className="fixed right-2 top-1/2 -translate-y-1/2 z-30">
+        <DiverMascot className="scale-110 origin-right" />
       </div>
 
       {/* Card */}

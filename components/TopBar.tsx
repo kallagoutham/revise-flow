@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { useRouter, usePathname } from "next/navigation";
 
 type Props = {
   score?: number;
@@ -8,16 +11,35 @@ type Props = {
 };
 
 export function TopBar({ score, streak, showSettings, title }: Props) {
+  const router = useRouter();
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+
   return (
     <header className="flex items-center justify-between px-5 pt-4 pb-2">
-      <Link href="/" className="flex items-center gap-2">
-        <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#2a9d8f] to-[#3b82f6] flex items-center justify-center">
-          <span className="text-white text-sm font-bold">≋</span>
-        </div>
-        <span className="text-[#0f3460] font-bold text-sm tracking-widest uppercase">
-          {title ?? "Deep Dive"}
-        </span>
-      </Link>
+      <div className="flex items-center gap-2">
+        {/* Back button — shown on every page except home */}
+        {!isHome && (
+          <button
+            onClick={() => router.push("/")}
+            className="w-8 h-8 rounded-xl bg-white/70 border border-[#2a9d8f]/20 flex items-center justify-center text-[#0f3460]/60 hover:bg-white hover:text-[#0f3460] transition-all shadow-sm mr-1"
+            aria-label="Back to home"
+          >
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+        )}
+
+        <Link href="/" className="flex items-center gap-2">
+          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#2a9d8f] to-[#3b82f6] flex items-center justify-center shadow-sm">
+            <span className="text-white text-sm font-bold">≋</span>
+          </div>
+          <span className="text-[#0f3460] font-bold text-sm tracking-widest uppercase">
+            {title ?? "Deep Dive"}
+          </span>
+        </Link>
+      </div>
 
       <div className="flex items-center gap-3">
         {score !== undefined && (
