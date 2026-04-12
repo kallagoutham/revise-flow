@@ -149,7 +149,3 @@ The day/night toggle auto-detects your local time on first load (night = 19:00�
 - 📱 Native mobile app
 
 ---
-
-## 📄 License
-
-MIT
