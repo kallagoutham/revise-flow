@@ -4,7 +4,10 @@
 
 ReviseFlow is an AI-powered last-minute revision app with a fully animated deep-sea theme. Drop your PDF, get flashcards in seconds, and earn game credits for every 3 correct answers.
 
-![Next.js](https://img.shields.io/badge/Next.js_15-black?style=flat&logo=next.js)
+**🏆 Built for the Code-A-Site hackathon — [see the submission on Devpost](https://devpost.com/software/reviseflow)**
+by [ShreyasReddy2401 Gaddampally](https://github.com/ShreyasReddy2401) and [Goutham Kalla](https://github.com/kallagoutham).
+
+![Next.js](https://img.shields.io/badge/Next.js_16-black?style=flat&logo=next.js)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_v4-06B6D4?style=flat&logo=tailwindcss&logoColor=white)
 ![Groq](https://img.shields.io/badge/Groq_AI-F55036?style=flat)
@@ -30,6 +33,16 @@ ReviseFlow is an AI-powered last-minute revision app with a fully animated deep-
 | Landing — Day Mode | Landing — Night Mode |
 |---|---|
 | Tropical fish, coral, sun rays | Sharks, jellyfish, bioluminescence |
+
+---
+
+## 📚 Documentation
+
+| Document | What's in it |
+|---|---|
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | System design, the ingest pipeline, the re-queue algorithm, the credit economy, and the known limitations |
+| [docs/API.md](docs/API.md) | Both route handlers — request shapes, status codes, error contract |
+| [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) | Setup, tunable constants, troubleshooting the `pdf-parse` and Prisma 7 gotchas |
 
 ---
 
@@ -68,7 +81,7 @@ Open [http://localhost:3000](http://localhost:3000) and drop a PDF.
 
 | Layer | Tech |
 |---|---|
-| Framework | Next.js 15 — App Router |
+| Framework | Next.js 16 — App Router |
 | Language | TypeScript |
 | Styling | Tailwind CSS v4 |
 | AI | Groq API — Llama 3.1 8B Instant |
@@ -147,5 +160,14 @@ The day/night toggle auto-detects your local time on first load (night = 19:00�
 - 👥 Multiplayer study rooms
 - 🎮 More mini-games tied to the credit system
 - 📱 Native mobile app
+
+See [docs/ARCHITECTURE.md §9](docs/ARCHITECTURE.md#9-roadmap-from-the-devpost-submission) for what each of these implies architecturally.
+
+---
+
+## 🔗 Links
+
+- **Devpost submission:** <https://devpost.com/software/reviseflow>
+- **Original hackathon repo:** <https://github.com/ShreyasReddy2401/revise-flow>
 
 ---
